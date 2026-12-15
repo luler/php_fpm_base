@@ -1,14 +1,14 @@
 services:
   php_nginx:
-    image: ghcr.io/luler/php_fpm_base:latest
+    image: ghcr.io/luler/php_fpm_base:php8.5-debian
+    build: .
     ports:
-      - 9001:9001
-      - 8080:80
-    privileged: true
+      - "127.0.0.1:9001:9001"
+      - "127.0.0.1:8080:80"
     volumes:
-      - ./config/supervisor/supervisor.d:/etc/supervisor.d
-      - ./config/supervisor/supervisord.conf:/etc/supervisord.conf
-      - ./config/nginx/http.d:/etc/nginx/http.d
+      - ./config/supervisor/supervisor.d:/etc/supervisor/conf.d
+      - ./config/supervisor/supervisord.conf:/etc/supervisor/supervisord.conf
+      - ./config/nginx/http.d:/etc/nginx/conf.d
       - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf
       - ./config/php-fpm/www.conf:/usr/local/etc/php-fpm.d/www.conf
       - ./code:/var/www/html/code
