@@ -1,6 +1,6 @@
 services:
   php_nginx:
-    image: ccr.ccs.tencentyun.com/luler/php_fpm_base:latest
+    image: ghcr.io/luler/php_fpm_base:latest
     ports:
       - 9001:9001
       - 8080:80
